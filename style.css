@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  background: rgba(0, 0, 0, 0.8) url('havana pdc.png') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* خلفية بنفسجية شفافة */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(55, 0, 80, 0.75);
+  z-index: -2;
+  overflow: hidden;
+}
+
+/* ✨ تأثير الضوء البنفسجي المتحرك */
+.overlay::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(180, 108, 255, 0.2), transparent 70%);
+  animation: moveGlow 10s linear infinite;
+}
+
+@keyframes moveGlow {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(20%, 10%) rotate(180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+/* أنيميشن الدخول العام */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* العنوان */
+header {
+  text-align: center;
+  padding: 60px 20px;
+  background: rgba(0, 0, 0, 0.4);
+  animation: fadeInUp 1s ease forwards;
+}
+
+header h1 {
+  font-size: 3em;
+  color: #d3a4ff;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #f3e8ff;
+  font-size: 1.2em;
+}
+
+/* القائمة */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: rgba(70, 0, 90, 0.7);
+  padding: 15px;
+  border-top: 2px solid #b46cff;
+  border-bottom: 2px solid #b46cff;
+  animation: fadeInUp 1.4s ease forwards;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #d3a4ff;
+  text-shadow: 0 0 10px #b46cff;
+}
+
+/* المحتوى */
+.content {
+  padding: 40px;
+  text-align: center;
+  animation: fadeInUp 1.8s ease forwards;
+}
+
+.btn {
+  display: inline-block;
+  margin: 20px;
+  padding: 15px 30px;
+  background: linear-gradient(90deg, #7a00cc, #b46cff);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: linear-gradient(90deg, #b46cff, #7a00cc);
+  transform: scale(1.05);
+}
+
+/* القوانين */
+.laws-content {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: right;
+  line-height: 1.8;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid #b46cff;
+  box-shadow: 0 0 20px rgba(180, 108, 255, 0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.laws-content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* الفوتر */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  border-top: 1px solid #b46cff;
+  color: #b46cff;
+  font-size: 0.9em;
+  animation: fadeInUp 2s ease forwards;
+}
+
+/* للجوال */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2em;
+  }
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .content {
+    padding: 20px;
+  }
+}
+/* الأزرار */
+.btn {
+  display: inline-block;
+  margin: 20px;
+  padding: 15px 30px;
+  background: linear-gradient(90deg, #7a00cc, #b46cff);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.4s ease;
+  box-shadow: 0 0 10px rgba(180, 108, 255, 0.3);
+}
+
+/* التأثير الجديد عند المرور */
+.btn:hover {
+  background: linear-gradient(90deg, #b46cff, #7a00cc);
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(180, 108, 255, 0.8), 0 0 50px rgba(180, 108, 255, 0.5);
+  animation: pulseGlow 1.5s infinite alternate;
+}
+
+/* ✨ أنيميشن النبض البنفسجي */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 15px rgba(180, 108, 255, 0.4), 0 0 25px rgba(180, 108, 255, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 30px rgba(180, 108, 255, 0.9), 0 0 60px rgba(180, 108, 255, 0.7);
+  }
+}
